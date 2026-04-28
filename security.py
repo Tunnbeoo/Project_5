@@ -1,5 +1,12 @@
 import random
 import string
+import base64
+
+def encrypt_password(password):
+    return base64.b64encode(password.encode()).decode()
+
+def decrypt_password(password):
+    return base64.b64decode(password.encode()).decode()
 
 def check_strength(password):
     score = 0
@@ -28,7 +35,7 @@ def generate_password():
         password = "".join(random.choice(chars) for _ in range(length))
 
         print("Mat khau moi:", password)
-        print("Do manh   :", check_strength(password))
+        print("Do manh:", check_strength(password))
 
     except:
         print("Do dai khong hop le")
